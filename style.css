@@ -1,0 +1,65 @@
+.material-symbols-outlined {
+font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.calc-btn {
+transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease;
+cursor: pointer;
+-webkit-tap-highlight-color: transparent;
+}
+
+.calc-btn:active {
+transform: scale(0.95);
+}
+
+.recessed-shadow {
+box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+.key-bevel {
+box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+#main-display {
+transition: opacity 0.15s ease, font-size 0.2s ease;
+will-change: transform, opacity;
+}
+
+#history-display {
+min-height: 1.5rem;
+transition: opacity 0.3s ease;
+}
+
+@media (max-width: 480px) {
+body {
+padding: 12px;
+}
+.gap-3 {
+gap: 10px;
+}
+.p-4 {
+padding: 14px;
+}
+.text-4xl {
+font-size: 36px;
+line-height: 44px;
+}
+.calc-btn .material-symbols-outlined {
+font-size: 22px;
+}
+}
+
+@media (min-width: 640px) {
+.p-4 {
+padding: 20px;
+}
+}
+
+@media (min-width: 768px) {
+.p-6 {
+padding: 28px;
+}
+.p-8 {
+padding: 32px;
+}
+}

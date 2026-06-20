@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Calculator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+tailwind.config = {
+darkMode: "class",
+theme: {
+extend: {
+colors: {
+"on-surface": "#e4e2e4",
+"inverse-on-surface": "#303032",
+"on-primary-fixed": "#2b1700",
+"surface-container": "#1f1f21",
+"primary-fixed": "#ffddbb",
+"secondary-fixed-dim": "#c8c6c8",
+"secondary-container": "#49494b",
+"on-tertiary-fixed-variant": "#45474a",
+"on-secondary": "#303032",
+"inverse-surface": "#e4e2e4",
+"on-tertiary-container": "#45464a",
+"primary-container": "#ff9f0a",
+"on-tertiary-fixed": "#1a1c1f",
+"on-secondary-fixed": "#1b1b1d",
+"on-error-container": "#ffdad6",
+"tertiary-fixed-dim": "#c6c6ca",
+"tertiary-container": "#b4b4b8",
+"error": "#ffb4ab",
+"outline-variant": "#544433",
+"outline": "#a28d79",
+"primary-fixed-dim": "#ffb868",
+"on-secondary-fixed-variant": "#474648",
+"inverse-primary": "#885200",
+"surface-container-low": "#1b1b1d",
+"secondary": "#c8c6c8",
+"on-primary": "#482900",
+"on-primary-fixed-variant": "#673d00",
+"secondary-fixed": "#e4e2e4",
+"on-tertiary": "#2f3034",
+"surface-tint": "#ffb868",
+"surface": "#131315",
+"on-error": "#690005",
+"error-container": "#93000a",
+"surface-container-lowest": "#0e0e10",
+"surface-container-highest": "#353437",
+"on-surface-variant": "#dac3ad",
+"primary": "#ffc688",
+"on-secondary-container": "#b9b8ba",
+"surface-bright": "#39393b",
+"tertiary": "#d0d0d4",
+"surface-variant": "#353437",
+"tertiary-fixed": "#e3e2e6",
+"on-primary-container": "#673d00",
+"on-background": "#e4e2e4",
+"surface-container-high": "#2a2a2c",
+"surface-dim": "#131315",
+"background": "#131315"
+},
+borderRadius: {
+DEFAULT: "1rem",
+lg: "2rem",
+xl: "3rem",
+full: "9999px"
+},
+spacing: {
+"gutter-grid": "12px",
+"margin-main": "20px",
+"display-padding": "32px",
+"keypad-gap": "16px"
+},
+fontFamily: {
+"label-md": ["Inter"],
+"display-sm": ["Inter"],
+"display-md": ["Inter"],
+"label-sm": ["Inter"],
+"display-lg": ["Inter"],
+"label-lg": ["Inter"]
+},
+fontSize: {
+"label-md": ["18px", {lineHeight: "24px", fontWeight: "500"}],
+"display-sm": ["48px", {lineHeight: "56px", fontWeight: "400"}],
+"display-md": ["64px", {lineHeight: "72px", letterSpacing: "-0.02em", fontWeight: "300"}],
+"label-sm": ["14px", {lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "600"}],
+"display-lg": ["80px", {lineHeight: "96px", letterSpacing: "-0.02em", fontWeight: "300"}],
+"label-lg": ["24px", {lineHeight: "32px", fontWeight: "500"}]
+}
+},
+},
+}
+</script>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex items-center justify-center font-label-md overflow-x-hidden p-4 sm:p-margin-main">
+<main class="relative w-full max-w-[400px] md:max-w-[450px] lg:max-w-[500px] mx-auto flex flex-col items-center">
+<div class="w-full flex flex-col space-y-4 md:space-y-6" id="calculator">
+<div class="w-full pt-8 sm:pt-16 pb-4 sm:pb-8 px-4 flex flex-col items-end justify-end overflow-hidden">
+<div class="text-on-surface-variant font-label-md opacity-60 mb-1 h-6 transition-all duration-300 text-sm sm:text-base" id="history-display"></div>
+<div class="font-display-md text-on-surface truncate w-full text-right transition-all duration-200 text-4xl sm:text-5xl md:text-6xl" id="main-display">0</div>
+</div>
+<div class="grid grid-cols-4 gap-3 sm:gap-keypad-gap w-full bg-surface-container p-4 sm:p-6 md:p-8 rounded-lg shadow-2xl relative">
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-secondary-container text-tertiary font-label-lg text-lg sm:text-xl md:text-2xl hover:bg-surface-container-highest" onclick="clearDisplay()">AC</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-secondary-container text-tertiary font-label-lg text-lg sm:text-xl md:text-2xl hover:bg-surface-container-highest" onclick="toggleSign()">+/-</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-secondary-container text-tertiary font-label-lg text-lg sm:text-xl md:text-2xl hover:bg-surface-container-highest" onclick="percentage()">%</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-primary-container text-on-primary-container font-label-lg hover:brightness-110 active:bg-on-surface active:text-primary-container text-2xl sm:text-3xl" onclick="setOperator('/')">÷</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-secondary-container text-on-surface font-label-lg text-xl sm:text-2xl md:text-3xl hover:bg-surface-container-highest" onclick="appendNumber('7')">7</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-secondary-container text-on-surface font-label-lg text-xl sm:text-2xl md:text-3xl hover:bg-surface-container-highest" onclick="appendNumber('8')">8</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-secondary-container text-on-surface font-label-lg text-xl sm:text-2xl md:text-3xl hover:bg-surface-container-highest" onclick="appendNumber('9')">9</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-primary-container text-on-primary-container font-label-lg hover:brightness-110" onclick="setOperator('*')">
+<span class="material-symbols-outlined text-2xl sm:text-3xl" style="font-variation-settings: 'FILL' 1;">close</span>
+</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-secondary-container text-on-surface font-label-lg text-xl sm:text-2xl md:text-3xl hover:bg-surface-container-highest" onclick="appendNumber('4')">4</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-secondary-container text-on-surface font-label-lg text-xl sm:text-2xl md:text-3xl hover:bg-surface-container-highest" onclick="appendNumber('5')">5</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-secondary-container text-on-surface font-label-lg text-xl sm:text-2xl md:text-3xl hover:bg-surface-container-highest" onclick="appendNumber('6')">6</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-primary-container text-on-primary-container font-label-lg hover:brightness-110" onclick="setOperator('-')">
+<span class="material-symbols-outlined text-2xl sm:text-3xl" style="font-variation-settings: 'FILL' 1;">remove</span>
+</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-secondary-container text-on-surface font-label-lg text-xl sm:text-2xl md:text-3xl hover:bg-surface-container-highest" onclick="appendNumber('1')">1</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-secondary-container text-on-surface font-label-lg text-xl sm:text-2xl md:text-3xl hover:bg-surface-container-highest" onclick="appendNumber('2')">2</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-secondary-container text-on-surface font-label-lg text-xl sm:text-2xl md:text-3xl hover:bg-surface-container-highest" onclick="appendNumber('3')">3</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-primary-container text-on-primary-container font-label-lg hover:brightness-110" onclick="setOperator('+')">
+<span class="material-symbols-outlined text-2xl sm:text-3xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<button class="calc-btn key-bevel col-span-2 flex items-center justify-start px-8 rounded-full bg-secondary-container text-on-surface font-label-lg text-xl sm:text-2xl md:text-3xl hover:bg-surface-container-highest" onclick="appendNumber('0')">0</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-secondary-container text-on-surface font-label-lg text-xl sm:text-2xl md:text-3xl hover:bg-surface-container-highest" onclick="appendDecimal()">.</button>
+<button class="calc-btn key-bevel flex items-center justify-center aspect-square rounded-full bg-primary-container text-on-primary-container font-label-lg hover:brightness-110" onclick="calculate()">
+<span class="material-symbols-outlined text-2xl sm:text-3xl" style="font-variation-settings: 'FILL' 1;">equal</span>
+</button>
+</div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
